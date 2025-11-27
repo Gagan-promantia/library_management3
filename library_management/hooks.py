@@ -165,7 +165,18 @@ app_license = "mit"
 # 		"library_management.tasks.monthly"
 # 	],
 # }
-
+scheduler_events = {
+    # "cron":{
+    #     "*/10 * * * *":[
+    #         "library_management.library_management.notification_jobs.send_email_every_10_minutes"
+    #     ]
+    # },
+     "cron": {
+        "59 23 L * *": [
+            "library_management.library_management.notification_jobs.send_email_every_month"
+        ]
+    }
+}
 # Testing
 # -------
 
