@@ -38,8 +38,6 @@ def get_general_ledger_pdf():
         "fcontent": pdf_data
     }
 
-
-
 #Generate PDF for Print Format (Goods Receipt Note Format)
 def get_purchase_receipt_pdf():
     html = print_by_name(
@@ -55,8 +53,6 @@ def get_purchase_receipt_pdf():
         "fname": "Goods Receipt Note.pdf",
         "fcontent": pdf_data
     }
-
-
 
 #Fetch your Note Entry attachment
 def get_note_entry_attachment():

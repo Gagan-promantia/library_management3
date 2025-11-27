@@ -159,9 +159,6 @@ def create_note2_via_rest():
 
     return response.json()
 
-
-
-
 @frappe.whitelist()
 def get_linked_customers():
 	user=frappe.session.user
