@@ -4,19 +4,19 @@ from frappe.utils.pdf import get_pdf
 from frappe.utils.print_format import print_by_name
 
 
-def send_email_every_10_minutes():
-    frappe.enqueue(
-        #"library_management.library_management.doctype.notification.notification.send_email_notification",
-        "library_management.library_management.notification_jobs.send_email_job",
-        queue="default",
-    )
+# def send_email_every_10_minutes():
+#     frappe.enqueue(
+#         #"library_management.library_management.doctype.notification.notification.send_email_notification",
+#         "library_management.library_management.notification_jobs.send_email_job",
+#         queue="default",
+#     )
 
-def send_email_job():
-    frappe.sendmail(
-        recipients=["grgagan21@gmail.com"],
-        subject="Scheduled Email Notification",
-        message="This email is sent every 10 minutes from Library Management scheduler."
-    )
+# def send_email_job():
+#     frappe.sendmail(
+#         recipients=["grgagan21@gmail.com"],
+#         subject="Scheduled Email Notification",
+#         message="This email is sent every 10 minutes from Library Management scheduler."
+#     )
     
 
 
@@ -96,7 +96,7 @@ def send_email():
     frappe.sendmail(
         recipients=["grgagan21@gmail.com"],
         subject="Monthly Email Report",
-        template="monthly_report_email",  # the Email Template you created
+        template="Monthly Report Email",  # the Email Template you created
         attachments=attachments
     )
 

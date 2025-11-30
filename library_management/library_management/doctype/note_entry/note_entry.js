@@ -68,3 +68,35 @@ frappe.ui.form.on("Note Entry", {
         }
     }
 });
+
+
+frappe.ui.form.on("Note Entry", {
+    refresh(frm) {
+
+        // Test Realtime Button
+        frm.add_custom_button("Test Real time", () => {
+            frappe.call({
+                method: "library_management.library_management.doctype.note_entry.note_entry.test_event"
+            });
+        });
+
+        // Progress Bar Button
+        frm.add_custom_button("Show Progress Bar", () => {
+            frappe.call({
+                method: "library_management.library_management.doctype.note_entry.note_entry.long_process"
+            });
+        });
+
+    }
+});
+
+// Realtime Event Listener
+frappe.realtime.on("my_test_event", (data) => {
+    frappe.msgprint("Real-time Event Received: " + data.message);
+});
+
+// frm.add_custom_button("Stop Realtime", () => {
+//     frappe.realtime.off("my_test_event");
+//     frappe.msgprint("Realtime listener turned OFF!");
+// });
+

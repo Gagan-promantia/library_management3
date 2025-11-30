@@ -5,6 +5,7 @@ import frappe
 from frappe.model.document import Document
 import frappe
 import requests
+import time
 
 class NoteEntry(Document):
 	pass
@@ -209,3 +210,20 @@ def get_linked_customers():
 			"user":user
 			}
 	}
+
+@frappe.whitelist()
+def test_event():
+	frappe.publish_realtime("my_test_event",{"message":"This is a test event from server side"}
+
+	)
+
+@frappe.whitelist()
+def long_process():
+	for i in range(1,11):
+		time.sleep(1)
+		frappe.publish_progress(
+			i*10,
+			title="processing...",
+			description=f"Completed {i} out of 10 steps"
+		)
+	return "Long process completed"
